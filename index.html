@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lorem ipsum 2026</title>
+    <!-- preload pozadí -->
+    <link rel="preload" href="fonts/Ohrada.otf" as="font" type="font/otf" crossorigin>
+    <link rel="preload" href="fonts/HelveticaNow.otf" as="font" type="font/otf" crossorigin>
+    <link rel="preload" href="fonts/HelveticaNowBold.otf" as="font" type="font/otf" crossorigin>
+    <link rel="preload" href="fonts/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/OpenSans-Italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/OpenSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" as="image" href="images/cover.jpg">
+    <link rel="preload" as="image" href="images/FB.svg">
+    <link rel="preload" as="image" href="images/IG.svg">
+    <link rel="preload" as="image" href="images/arrow-up-circle.svg">
+    <link rel="preload" as="image" href="images/logoipsum.svg">
+    <link rel="preload" as="image" href="images/dlazdice/1.jpg">
+    <link rel="preload" as="image" href="images/dlazdice/2.jpg">
+    <link rel="preload" as="image" href="images/dlazdice/3.jpg">
+    <link rel="preload" as="image" href="images/dlazdice/4.jpg">
+    <link rel="preload" as="image" href="images/dlazdice/5.jpg">
+    <link rel="preload" as="image" href="images/dlazdice/6.jpg">
+    <link rel="stylesheet" href="style.css">
+
+
+    <style>
+        .cover {
+            background: url("/images/cover.jpg") center / cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: stretch;
+            align-items: center;
+            min-height: 100svh;
+            z-index: 1000;
+            text-align: center;
+            position: relative;
+        }
+
+        .cover-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            width: 100%;
+            max-width: 800px;
+            padding-top: 50px;
+            box-sizing: border-box;
+        }
+
+        .cover-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            flex: 1;
+            padding: 0 1rem;
+            margin-top: 55px;
+        }
+
+
+        .cover-text h1 {
+            font-family: 'Ohrada';
+            font-weight: normal;
+            font-size: 7rem;
+            color: #1a2764;
+            margin-bottom: 1.8rem;
+        }
+
+        .subtitle {
+            font-family: 'Helvetica Now Bold', Arial, sans-serif;
+            color: #1a2764;
+            font-size: 1.6rem;
+            margin-bottom: 1.3rem;
+            line-height: 1.2;
+        }
+
+        .date {
+            font-family: 'Helvetica Now Bold', Arial, sans-serif;
+            color: #1a2764;
+            font-size: 1.6rem;
+        }
+
+
+
+        .button-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+            margin-top: auto;
+            /* tlačítka dole */
+            padding-bottom: 2rem;
+        }
+
+        .uvod-button {
+            font-family: Arial, sans-serif;
+            background-color: #e1543a;
+            color: #fff;
+            width: 15.5rem;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 25px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .uvod-button:hover {
+            background-color: hsl(8, 61%, 47%);
+            color: #fff;
+        }
+
+        .uvod-button.prispet {
+
+            width: 13.5rem;
+        }
+
+        #about {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+        }
+
+        .about-flex {
+            display: flex;
+            justify-content: center;
+            text-align: center;
+            max-width: 1200px;
+            margin: 2rem auto;
+            gap: 20px;
+            padding: 0 15px;
+        }
+
+        .about-text {
+            color: #424753;
+            text-align: center;
+            width: 560px;
+        }
+
+        .about-flex--tiles {
+            padding: 0;
+        }
+
+        #about h2 {
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            line-height: 1.4;
+            font-size: 18px;
+            color: #424753;
+        }
+
+        #about p {
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+            line-height: 2;
+        }
+
+
+        /* Tiles */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 11px;
+            max-width: 1100px;
+            margin: 0 auto 3rem;
+        }
+
+        .tile {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .grid .tile:nth-child(odd) {
+            margin-left: auto;
+        }
+
+        .grid .tile:nth-child(even) {
+            margin-right: auto;
+        }
+
+        .tile img {
+            width: 100%;
+            display: block;
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 1rem;
+            opacity: 0;
+            transition: 0.3s;
+            pointer-events: none;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .tile:hover .overlay {
+                opacity: 1;
+            }
+        }
+
+        .tile.active .overlay {
+            opacity: 1;
+        }
+
+
+
+        .social-title {
+            text-align: center;
+            margin: 4rem 0 6rem;
+        }
+
+        .social-title h2 {
+            font-size: 1.5rem;
+            font-weight: normal;
+            margin-bottom: 1rem;
+        }
+
+        .social-title p {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            margin: 0;
+        }
+
+        .social-title p a img {
+            width: 50px;
+            object-fit: contain;
+            transition: transform 0.2s;
+        }
+
+        .social-title p a img:hover {
+            transform: scale(1.1);
+        }
+
+        /* Mobile / tablet 640px a méně */
+        @media (max-width: 640px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-text {
+                width: auto;
+            }
+
+            .about-flex {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+
+        /* Media query pro menší obrazovky (tablet/mobil) */
+        @media (max-width: 768px) {
+
+
+
+            #about .overlay p {
+                line-height: 1.6;
+
+            }
+
+            .cover {
+                z-index: 1000;
+            }
+
+            .cover-text h1 {
+                font-size: 5rem;
+                line-height: 1;
+                margin: 12px 0px 24px;
+            }
+
+            .cover-text {
+                margin-top: 0px;
+
+            }
+
+            .subtitle {
+                margin: 16px 0px 4.8px;
+            }
+
+            .date {
+                margin: 16px;
+            }
+
+            .cover .subtitle,
+            .cover .date {
+                font-size: 1.2rem;
+            }
+
+            .uvod-button {
+                font-size: 20px;
+                height: 48px;
+                padding: 12px 32px;
+                min-width: 180px;
+            }
+
+            .uvod-button.prispet {
+                min-width: 200px;
+                padding: 12px 36px;
+            }
+
+            .button-wrapper {
+                gap: 0.8rem;
+                padding-bottom: 1.5rem;
+            }
+        }
+
+        #countdown-wrapper {
+            background-color: #a982ac;
+            /* #e1543a; */
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .countdown-title {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        #countdown {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+        }
+
+        #countdown div {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #countdown span {
+            font-size: 2rem;
+            line-height: 1;
+        }
+
+        #countdown small {
+            font-size: 0.7rem;
+        }
+    </style>
+
+
+
+</head>
+
+<body>
+    <header id="g-navigation">
+        <div class="header-container">
+            <div class="logo">
+                <a href="/" class="logo-text">Vivamus fermentum</a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="/lorem">Aliquam</a></li>
+                    <li><a href="https://seznam.cz" target="_blank">Molestie</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="hamburger-close" id="hamburger-close" aria-label="Zavřít menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul>
+            <li><a href="/">Pulvinar</a></li>
+            <li><a href="/lorem">Aliquam</a></li>
+            <li><a href="https://seznam.cz" target="_blank">Molestie</a></li>
+        </ul>
+    </div>
+    <button class="hamburger" aria-label="Otevřít menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- HLAVNÍ OBSAH STRÁNKY -->
+    <div class="content">
+        <div class="nav-bar"></div>
+        <div class="cover-bar"></div>
+        <div class="cover">
+            <div class="cover-content">
+
+                <div class="cover-text">
+                    <div id="countdown-wrapper">
+                        <p class="countdown-title">Donec porta diam tincidunt</p>
+
+                        <div id="countdown">
+                            <div>
+                                <span id="days">0</span>
+                                <small id="days-label">cras</small>
+                            </div>
+
+                            <span>:</span>
+
+                            <div>
+                                <span id="hours">0</span>
+                                <small id="hours-label">enim</small>
+                            </div>
+
+                            <span>:</span>
+
+                            <div>
+                                <span id="minutes">0</span>
+                                <small id="minutes-label">justo</small>
+                            </div>
+
+                            <span>:</span>
+
+                            <div>
+                                <span id="seconds">0</span>
+                                <small id="seconds-label">mollis</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h1>Lorem Ipsum 2026</h1>
+                    <p class="subtitle">Lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
+                    <p class="date">30. varius – 3. mattis 2026</p>
+                </div>
+                <div class="button-wrapper">
+                    <a class="uvod-button">Ullamcorper in</a>
+                    <a class="uvod-button prispet">Donec lacinia</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- O akci -->
+        <section id="about">
+            <div class="about-flex">
+
+                <div class="about-text">
+                    <h2>Dolor sit</h2>
+                    <p>
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam molestie orci sit amet
+                        euismod
+                        sagittis. In mattis dolor ut arcu aliquam, id pulvinar mi pharetra. Suspendisse potenti.
+                        Fusce
+                        tincidunt metus metus, a vehicula est congue at. Cras enim justo, bibendum eu diam ac,
+                        mollis
+                        gravida mauris.</p>
+                    <p>Nullam condimentum leo euismod ligula maximus, rutrum condimentum ipsum mollis.
+                        Quisque nec quam ex. Vivamus fermentum ligula neque, sed pulvinar leo malesuada nec. Nullam
+                        cursus quam neque, sit amet pretium tortor imperdiet ac. Sed commodo massa id consectetur
+                        egestas.</p>
+                </div>
+
+                <div class="about-text">
+                    <h2>Proin ID: Urna auctor</h2>
+                    <p><em>„Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia
+                            curae“</em>
+                    </p>
+                    <p>
+                        Sed tincidunt pharetra efficitur. Curabitur quis diam volutpat, sagittis neque quis, cursus
+                        leo.
+                        Pellentesque eget commodo dui, ac posuere magna. Quisque semper libero non dui convallis
+                        egestas. Maecenas fermentum aliquam tristique. Proin id urna auctor, pretium lacus sit amet,
+                        sagittis felis. Integer nec rhoncus tortor, sed tincidunt justo.</p>
+
+                    <p>Donec porta diam tincidunt dignissim <strong>„Aenean ipsum“</strong>.
+                        Cras id eros nisl. Quisque
+                        pharetra enim lobortis tortor gravida pulvinar. Donec sit amet rhoncus leo. Suspendisse in
+                        congue neque, vel feugiat lacus. Nam ipsum eros, aliquet a pulvinar vitae, sodales lobortis
+                        magna. Cras mattis urna luctus faucibus efficitur.</p>
+                    <p>Nulla tempor molestie consectetur</p>
+                </div>
+            </div>
+
+            <h2 class="about-flex">
+                Cras sed turpis eros?
+            </h2>
+
+            <div class="about-flex about-flex--tiles">
+                <div class="grid">
+                    <div class="tile">
+                        <img src="images/dlazdice/1.jpg">
+                        <div class="overlay">
+                            <p>Nunc mollis ante dolor, eu tristique ex accumsan vitae. </p>
+                        </div>
+                    </div>
+
+                    <div class="tile">
+                        <img src="images/dlazdice/2.jpg">
+                        <div class="overlay">
+                            <p>Maecenas varius et odio id efficitur. Maecenas sollicitudin pellentesque maximus.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="tile">
+                        <img src="images/dlazdice/3.jpg">
+                        <div class="overlay">
+                            <p>In cursus, ligula non sollicitudin egestas, nibh ipsum euismod sem, vel mattis neque
+                                turpis ut ante.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="tile">
+                        <img src="images/dlazdice/4.jpg">
+                        <div class="overlay">
+                            <p>Nunc eu lorem consectetur, commodo lectus in, facilisis ligula. Aenean mauris mi,
+                                faucibus lobortis sem.</p>
+                        </div>
+                    </div>
+
+                    <div class="tile">
+                        <img src="images/dlazdice/5.jpg">
+                        <div class="overlay">
+                            <p>Curabitur molestie nisi vel lacus laoreet, vitae commodo nulla feugiat.</p>
+                        </div>
+                    </div>
+
+                    <div class="tile">
+                        <img src="images/dlazdice/6.jpg">
+                        <div class="overlay">
+                            <p>Phasellus vitae risus id felis consequat consequat accumsan nec dui.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-flex">
+                <div class="about-text">
+                    <h2>Suspendisse viverra interdum!</h2>
+                    <p>Quisque rhoncus rutrum ultricies. Pellentesque consequat sollicitudin augue, in viverra dolor
+                        egestas vitae. Nulla porta sapien at dolor feugiat scelerisque <a href="/">orci</a>.
+                    </p>
+                </div>
+
+                <div class="about-text">
+                    <h2>Phasellus sit amet</h2>
+                    <p>Cras neque orci <a href="https://seznam.cz" target="_blank">venenatis ut nulla eget</a>
+                        sodales convallis tellus. Aenean pellentesque scelerisque purus, non laoreet sapien pretium
+                        vel.
+                    </p>
+                </div>
+            </div>
+            <div class="social-title">
+                <h2>Vivamus venenatis fermentum sem!</h2>
+                <p>
+                    <a href="https://www.facebook.com/kolek.ondrej/" target="_blank"><img src="images/FB.svg"
+                            alt="Facebook"></a>
+                    <a href="https://www.instagram.com/ondrej.kk" target="_blank"><img src="images/IG.svg"
+                            alt="Instagram"></a>
+                    <a href="https://www.linkedin.com/in/ond%C5%99ej-kolek-4854bb174" target="_blank"><img
+                            src="images/linkedin.svg" alt="YouTube"></a>
+                </p>
+            </div>
+
+            <div id="g-footer">
+                <div class="container footer-flex">
+                    <div class="footer-text">
+                        <p>
+                            Nalorem Vistara Xentum, z.r.<br>
+                            Mavira 18<br>
+                            Torena, 784 12<br>
+                            RIO: 58392017<br>
+                            Q 4712 relona tu Vastren Lomira<br>
+                            <strong>№ valora: </strong>8473926150/4827
+                        </p>
+                        <p>
+                            © 2024-2026 Valorem Nistara. Zorima valtrex nivora
+                        </p>
+                    </div>
+
+                    <div class="footer-logo">
+                        <img src="/images/logoipsum.svg">
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </div>
+    <button id="scrollTopBtn" aria-label="Zpět nahoru"></button>
+    <div class="bottom-bar"></div>
+
+    <script src="script.js"></script>
+
+    <script>
+        const tiles = document.querySelectorAll('.tile');
+
+        tiles.forEach(tile => {
+            tile.addEventListener('click', () => {
+                if (tile.classList.contains('active')) {
+                    tile.classList.remove('active');
+                } else {
+                    tiles.forEach(t => t.classList.remove('active'));
+                    tile.classList.add('active');
+                }
+            });
+        });
+
+
+        const targetDate = new Date(2027, 2, 1, 0, 0, 0).getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                document.getElementById("countdown").innerHTML = "Čas vypršel!";
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById("days").textContent = days;
+            document.getElementById("hours").textContent = hours;
+            document.getElementById("minutes").textContent = minutes;
+            document.getElementById("seconds").textContent = seconds;
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        function getCzechPlural(number, one, few, many) {
+            if (number === 1) return one;
+            if (number >= 2 && number <= 4) return few;
+            return many;
+        }
+    </script>
+</body>
+
+</html>
